@@ -1,0 +1,6 @@
+{
+  "name": "Zemlechat 2.0",
+  "description": "Real-time encrypted stream chat with QR code scanning and sharing.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

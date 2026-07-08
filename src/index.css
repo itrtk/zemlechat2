@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom Cyberpunk Utilities */
+.neon-cyan {
+  box-shadow: inset 0 0 10px #00f0ff, 0 0 10px #00f0ff;
+  border: 1px solid #00f0ff;
+}
+
+.neon-magenta {
+  box-shadow: inset 0 0 10px #ff00ff, 0 0 10px #ff00ff;
+  border: 1px solid #ff00ff;
+}
+
+.glitch-cyan:hover {
+  text-shadow: 2px 0 #ff00ff, -2px 0 #00f0ff;
+  animation: glitch 0.3s infinite;
+}
+
+.glitch-magenta:hover {
+  text-shadow: 2px 0 #00f0ff, -2px 0 #ff00ff;
+  animation: glitch 0.3s infinite;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+/* L-shaped corners for scanned container look */
+.corner-l::before, .corner-l::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.corner-cyan::before {
+  top: -2px; left: -2px;
+  border-top: 3px solid #00f0ff;
+  border-left: 3px solid #00f0ff;
+}
+.corner-cyan::after {
+  bottom: -2px; right: -2px;
+  border-bottom: 3px solid #00f0ff;
+  border-right: 3px solid #00f0ff;
+}
+
+.corner-magenta::before {
+  top: -2px; left: -2px;
+  border-top: 3px solid #ff00ff;
+  border-left: 3px solid #ff00ff;
+}
+.corner-magenta::after {
+  bottom: -2px; right: -2px;
+  border-bottom: 3px solid #ff00ff;
+  border-right: 3px solid #ff00ff;
+}
+
+.connect-glow {
+  box-shadow: 0 0 25px rgba(219, 252, 255, 0.6);
+}
+
+.scanline {
+  width: 100%;
+  height: 2px;
+  background: rgba(219, 252, 255, 0.05);
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  animation: scanline 8s linear infinite;
+  will-change: transform;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(850px); }
+}
+
+.letter-flicker {
+  animation: flicker 4s linear infinite;
+}
+
+@keyframes flicker {
+  0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% { opacity: 1; }
+  20%, 21.999%, 63%, 63.999%, 65%, 69.999% { opacity: 0.4; }
+}
+
+/* Custom Scrollbar for chat messages */
+.message-stream::-webkit-scrollbar {
+  width: 4px;
+}
+.message-stream::-webkit-scrollbar-track {
+  background: #000;
+}
+.message-stream::-webkit-scrollbar-thumb {
+  background: #1f1f1f;
+}
+
